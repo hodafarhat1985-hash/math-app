@@ -545,7 +545,7 @@ function buy(){app.className='';const c=CFG,hp=c.vc||c.ip;
  $('bk').onclick=home;$('pvx').onclick=preview;
  $('wa').onclick=()=>{if(c.wa)window.open('https://wa.me/'+c.wa+'?text='+encodeURIComponent('أنا حوّلت '+c.price+' جنيه لتفعيل '+c.brand+'. اسم الطفل: '),'_blank');else toast('رقم واتساب هيتضاف قريبًا')};
  document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>cpy(b.dataset.cp));
- $('act').onclick=async()=>{const btn=$('act'),v=$('code').value.trim().toUpperCase();if(!v){toast('اكتب كود التفعيل أولا');return}btn.disabled=true;const prev=btn.textContent;btn.textContent=prev=btn.textContent;btn.textContent='جارى التحقق...';try{const r=await fetch(APPS_SCRIPT_URL+'?code='+encodeURIComponent(v)),d=await r.json();if(d&&d.ok){try{localStorage.setItem('rn3a','VERIFIED')}catch(e){}toast('تم التفعيل 🎉');confetti();home()}else toast((d&&d.message)||'الكود غير صحيح')}catch(e){toast('مشكلة في الاتصال، حاول تاني')}finally{btn.disabled=false;btn.textContent=prev}};
+ $('act').onclick=async()=>{const btn=$('act'),v=$('code').value.trim().toUpperCase();if(!v){toast('اكتب كود التفعيل أولا');return}btn.disabled=true;const prev=btn.textContent;btn.textContent=prev='جارى التحقق...';try{const r=await fetch(APPS_SCRIPT_URL+'?code='+encodeURIComponent(v)),d=await r.json();if(d&&d.ok){try{localStorage.setItem('rn3a','VERIFIED')}catch(e){}toast('تم التفعيل 🎉');confetti();home()}else toast((d&&d.message)||'الكود غير صحيح')}catch(e){toast('مشكلة في الاتصال، حاول تاني')}finally{btn.disabled=false;btn.textContent=prev}};
 function upsell(){buy()}
 function preview(){app.className='';const qs=seeded(5555,()=>[...L.map((l,i)=>({q:mk(l),c:i})),{q:mk(L[5]),c:5}]);let i=0,ok=0;
  const step=()=>{if(i>=qs.length)return end();const x=qs[i],q=x.q,l=L[x.c];
