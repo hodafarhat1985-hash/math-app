@@ -469,7 +469,8 @@ menX.push(()=>{const x=R(21,89),up=R(0,1);return{q:`ما العدد الذي ${u
 wrap('ad3',()=>pick(ad3N)(),.6);wrap('cap',()=>pick(capX)(),.6);wrap('men',()=>pick(menX)(),.8);wrap('sb2',()=>errS(2),.12);
 /* ===== المنتج: إعدادات + صفحة تسويقية + اختبارات شاملة + تقرير ===== */
 const CFG={brand:'رحلة الأرقام',price:70,cur:'جنيه',vc:'01092401927',ip:'01092401927',wa:'201092401927',gated:true,free:[],freeEx:[],revoked:[]},
-UL=()=>{if(!CFG.gated)return true;try{return okCode(localStorage.getItem('rn3a')||'')}catch(e){return false}},
+APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxAt-OSzYoMOrTUTRoZizUWc4WM-EkUqKbB_EJp3-hfJBYJ1PooqYz-hnaM-s3I45ZUfQ/exec',
+UL=()=>{if(!CFG.gated)return true;try{const s=localStorage.getItem('rn3a')||'';return s==='VERIFIED'||okCode(s)}catch(e){return false}},
 toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)},
 
 grade=p=>p>=85?{n:'ممتاز',e:'🏆',c:'#1fa97f'}:p>=75?{n:'جيد جدًا',e:'🥇',c:'#2ba6e8'}:p>=65?{n:'جيد',e:'🥈',c:'#e0a100'}:p>=50?{n:'مقبول',e:'🥉',c:'#f08a24'}:{n:'محتاج مراجعة',e:'💪',c:'#e5484d'},
